@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Doğum Günü Sürprizi</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #ffd1e8; /* pembe zarif arka plan */
+        font-family: 'Georgia', serif;
+        overflow: hidden;
+    }
+
+    /* Uçuşan kalpler */
+    .heart {
+        position: absolute;
+        color: #ff5c9e;
+        font-size: 24px;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.8;
+    }
+    @keyframes floatUp {
+        0% { transform: translateY(0) translateX(0); opacity: 0.3; }
+        50% { opacity: 1; }
+        100% { transform: translateY(-150vh) translateX(40px); opacity: 0; }
+    }
+
+    /* Ana alan */
+    .container {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Zarf */
+    .envelope-box {
+        text-align: center;
+        animation: fadeIn 1.5s ease;
+    }
+    @keyframes fadeIn { 0% {opacity:0;} 100% {opacity:1;} }
+
+    .envelope {
+        width: 380px;
+        transition: 0.4s ease;
+    }
+
+    .envelope-title {
+        margin-top: 10px;
+        font-size: 22px;
+        color: #a90052;
+        font-weight: bold;
+        text-shadow: 0 0 8px #ffb3d9;
+    }
+
+    .open-btn {
+        margin-top: 20px;
+        padding: 14px 40px;
+        background: #ff8cb3;
+        border: none;
+        border-radius: 10px;
+        color: white;
+        font-size: 20px;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        transition: 0.3s;
+    }
+    .open-btn:hover { transform: scale(1.08); }
+
+    /* Mektup (A4 kağıdı) */
+    .letter {
+        width: 0;
+        height: 0;
+        opacity: 0;
+        background: white;
+        padding: 40px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        border-radius: 8px;
+        position: absolute;
+        transition: 0.8s ease;
+        overflow: auto;
+        max-height: 90vh;
+    }
+
+    .letter.open {
+        width: 600px;
+        height: 750px;
+        opacity: 1;
+    }
+
+    .letter-content {
+        font-size: 20px;
+        color: #5a0033;
+        white-space: pre-line;
+    }
+
+    /* Telif */
+    .telif {
+        position: fixed;
+        bottom: 8px;
+        width: 100%;
+        text-align: center;
+        color: #7a0044;
+        font-size: 14px;
+        opacity: 0.7;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Kalpler -->
+<script>
+for (let i = 0; i < 20; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDelay = Math.random() * 5 + "s";
+    document.body.appendChild(heart);
+}
+</script>
+
+<div class="container">
+
+    <!-- Zarf -->
+    <div class="envelope-box" id="envBox">
+        <img src="pngwing.com.png" class="envelope" />
+        <div class="envelope-title">İYİKİ VARSINIZ RUKİYE TÖREN</div>
+
+        <button class="open-btn" onclick="openLetter()">AÇ</button>
+    </div>
+
+    <!-- Mektup -->
+    <div class="letter" id="letter">
+        <div class="letter-content" id="letterText">
+            <!-- buraya mektup eklenecek -->
+        </div>
+    </div>
+
+</div>
+
+<div class="telif">© Emir Tayyip Yıldırım’a aittir</div>
+
+<script>
+function openLetter() {
+    document.getElementById("envBox").style.display = "none";
+
+    const text = `**Sevgili RUKİYE HOCAM,**
+
+Bu satırları yazarken içimde hem büyük bir heyecan hem de tarifsiz bir minnet duygusu var. Bugün sizin gününüz… Belki takvime göre sıradan bir tarih olabilir ama benim için çok daha özel bir anlam taşıyor. Çünkü bugün, hayatımıza değer katan, bize sadece bilgi değil hayat dersi de veren, duruşuyla ilham olan bir öğretmenin doğduğu gün.
+
+Sizi tanıdığım günden beri, sadece bir eğitimci değil; aynı zamanda karakteriyle, zarafetiyle, sabrıyla ve bilgeliğiyle öğrencilerine yön veren, onların hayatına dokunan bir insan olduğunuzu gördüm. Bir öğretmenin etkisi bazen bir cümlede, bazen bir bakışta, bazen de bir gülümsemede saklıdır. Siz, o küçük dokunuşlarıyla öğrencilerinin ufkunu genişleten nadir insanlardansınız.
+
+Sınıfta anlattığınız her konu, yaptığınız her açıklama, verdiğiniz her örnek sadece ders anlatmakla sınırlı kalmadı; aynı zamanda bizi hayata da hazırladı. Belki siz fark etmediniz ama söylediğiniz bir kelime, bir tavsiyeniz ya da gösterdiğiniz bir anlayış bana çok şey kattı. Bugün geriye dönüp baktığımda, "iyi ki sizi tanımışım", "iyi ki derslerinize girmişim" diyebiliyorum.
+
+Bu yüzden doğum gününüzü kutlarken sadece bir yaş daha aldığınız için değil; bir yıl daha insanlara değer kattığınız, öğrencilerinize ışık olduğunuz, çevrenize sevgi ve ilham yaydığınız için tebrik etmek istiyorum.
+
+Siz benim için her zaman saygı duyulan, örnek alınan, değer verilen bir öğretmen olarak kalacaksınız. Sizin öğrenci olmanın verdiği gurur, hayatım boyunca taşıyacağım bir şey.
+
+**Doğum gününüz kutlu olsun öğretmenim.**
+
+Yeni yaşınız; sağlıklı, huzurlu, başarılarla dolu, gönlünüzden geçen tüm güzelliklerin gerçekleştiği bir yıl olsun. Yolunuz daima açık, kalbiniz hep mutlu olsun.
+
+Sizin gibi bir öğretmene denk gelmek benim için gerçekten büyük bir şans. İyi ki varsınız…
+
+Saygılarımla,
+
+**Emir Tayyip Yıldırım**`;
+
+    document.getElementById("letterText").textContent = text;
+    document.getElementById("letter").classList.add("open");
+}
+</script>
+
+<!-- Sabit yan kalpler -->
+<div style="position:fixed; left:15px; top:50%; transform:translateY(-50%); font-size:26px; color:#ff5c9e; opacity:0.7; line-height:40px;">
+❤<br>❤<br>❤<br>❤<br>❤
+</div>
+
+<div style="position:fixed; right:15px; top:50%; transform:translateY(-50%); font-size:26px; color:#ff5c9e; opacity:0.7; line-height:40px;">
+❤<br>❤<br>❤<br>❤<br>❤
+</div>
+
+</body>
+</html>
